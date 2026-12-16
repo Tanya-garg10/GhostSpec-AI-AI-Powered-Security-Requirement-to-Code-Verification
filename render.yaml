@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: ghostspec-ai
+    runtime: docker
+    plan: starter # persistent disks are not available on the free plan
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GHOSTSPEC_DB_PATH
+        value: /app/data/ghostspec.db
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: APP_URL
+        sync: false # set to your Render URL after the first deploy
+      - key: GEMINI_API_KEY
+        sync: false # optional
+    disk:
+      name: ghostspec-data
+      mountPath: /app/data
+      sizeGB: 1
