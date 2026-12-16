@@ -73,17 +73,69 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for detailed module boundaries and desi
 
 ## Installation & Setup
 
-1. **Install dependencies**:
+### Prerequisites
+
+- Node.js 20+ and npm
+- Python 3.11+ (needed for the Python AST analyzer)
+- Semgrep CLI (optional, adds extra rule-based scanning)
+
+### Steps
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/Tanya-garg10/GhostSpec-AI-AI-Powered-Security-Requirement-to-Code-Verification.git
+   cd GhostSpec-AI-AI-Powered-Security-Requirement-to-Code-Verification
+   ```
+2. **Install dependencies**:
    ```bash
    npm install
    ```
-2. **Configure environment variables** (optional for Gemini AI; deterministic fallback works out of the box):
-   Copy `.env.example` to `.env` and set `GEMINI_API_KEY` if you want Gemini-assisted requirement parsing, hypotheses, and Q&A.
-3. **Start the application** (port `3000`):
+3. **Configure environment variables** (optional; the deterministic fallback works without any key):
+   ```bash
+   # macOS / Linux
+   cp .env.example .env
+   # Windows (PowerShell)
+   Copy-Item .env.example .env
+   ```
+   | Variable | Required | Purpose |
+   | :--- | :--- | :--- |
+   | `GEMINI_API_KEY` | No | Enables Gemini-assisted requirement parsing, hypotheses, and Q&A |
+   | `SESSION_SECRET` | No | Signs bearer tokens. If unset, an ephemeral secret is generated on each boot, so logins reset on restart |
+   | `APP_URL` | No | Public URL of the hosted app |
+4. **Start the application** (port `3000`):
    ```bash
    npm run dev
    ```
-   On first startup, GhostSpec AI automatically seeds the **FinVault Payment Gateway API** demo project by executing the real analysis pipeline on `demo/sample_srs.txt` and the sample Python repository.
+   Open http://localhost:3000. On first startup, GhostSpec AI automatically seeds the **FinVault Payment Gateway API** demo project by running the real analysis pipeline on `demo/sample_srs.txt` and the sample Python repository.
+
+### Available Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` / `npm start` | Start the Express server with the Vite frontend |
+| `npm run build` | Build the frontend with Vite |
+| `npm run lint` | Type-check with `tsc --noEmit` |
+| `npm test` | Run the test suite |
+| `npm run benchmark` | Run the reproducible benchmark |
+
+---
+
+## Project Structure
+
+```
+├── analyzer/          Python AST analyzer (never executes uploaded code)
+├── demo/              Sample SRS used for the seeded demo project
+├── scripts/           Benchmark script
+├── server/
+│   ├── db/            SQLite setup
+│   ├── demo/          Demo project seeding
+│   ├── routes/        REST API routes
+│   ├── security/      Auth and safe ZIP extraction
+│   └── services/      Analysis pipeline, extractors, mappers, report generator
+├── src/               React frontend (components, API client)
+├── tests/             Unit, security, and integration tests
+└── server.ts          Express entry point
+```
 
 ---
 
