@@ -1,0 +1,19 @@
+FinVault Payment Gateway — Security Requirements Specification (SRS)
+
+1. Password Security
+REQ-01: User passwords must be hashed using a salted memory-hard or adaptive key derivation function (bcrypt or argon2) prior to database persistence, and plaintext passwords must never be stored or compared directly.
+
+2. Authentication
+REQ-02: All API authentication tokens must be verified cryptographically using signed JWTs with explicit algorithm enforcement and constant-time secret comparison where applicable.
+
+3. Authorization
+REQ-03: Privileged administrative endpoints, including user deletion and account role administration, must enforce server-side role-based access control (RBAC) verifying admin privileges before executing mutations.
+
+4. Input Validation
+REQ-04: All payment and transaction search endpoints must validate request payloads with strict schemas and execute exclusively parameterized SQL queries to prevent SQL injection.
+
+5. Data Encryption
+REQ-05: Sensitive payment account identifiers (IBAN and cardholder tokens) must be encrypted at rest using authenticated AES-256 or Fernet symmetric encryption before database storage.
+
+6. Logging and Monitoring
+REQ-06: Security audit events including failed logins and administrative deletions must be emitted as structured logs and forwarded to an immutable external SIEM archive with 365-day retention.

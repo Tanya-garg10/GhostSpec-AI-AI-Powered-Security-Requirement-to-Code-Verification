@@ -1,0 +1,6 @@
+{
+  "name": "GhostSpec AI",
+  "description": "AI-powered Secure SDLC platform that verifies security requirements against actual source-code evidence, constructs traceability graphs, and surfaces security gaps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
