@@ -4,8 +4,6 @@
 
 GhostSpec AI is a Secure SDLC verification platform that connects software security requirements in SRS documentation to actual source-code implementation evidence, interactive traceability graphs, security gap detection, and downloadable audit reports.
 
----
-
 ## Problem Statement
 
 Security requirements written in Software Requirements Specifications (SRS) often drift from what engineering teams actually implement in code. Traditional static scanners flag isolated syntax patterns without knowing *what security controls the system promised to enforce*, while manual compliance audits struggle to trace requirements across routes, authentication utilities, and test suites.
@@ -15,8 +13,6 @@ GhostSpec AI bridges this gap by verifying:
 2. **What its architecture is expected to enforce** across 9 canonical security domains.
 3. **What actually exists in source code** via read-only AST inspection and structural rule scanning.
 
----
-
 ## Key Features
 
 - **Requirement Intelligence**: Extracts security requirements from TXT, Markdown, or PDF specifications using Gemini (`gemini-4-hydrogen` via the `@google/genai` Interactions API) with a deterministic rule-based fallback. Categorizes across Authentication, Authorization, Password Security, Data Encryption, Input Validation, Session Management, API Security, Sensitive Data Protection, and Logging & Monitoring.
@@ -25,8 +21,6 @@ GhostSpec AI bridges this gap by verifying:
 - **Confirmed vs. Hypothesis Gap Analysis**: Separates confirmed deterministic scanner findings (`CONFIRMED_SCANNER`) from AI-generated architectural hypotheses (`AI_HYPOTHESIS`), complete with affected file/line snippets, remediation steps, and validation tests.
 - **Grounded AI Security Assistant**: Answers questions about why requirements are incomplete, what evidence was found, what needs to change, and how to test the fix—strictly grounded in stored SQLite project analysis context.
 - **Audit Reports**: Exports complete PDF and JSON verification reports including scope, coverage metrics, traceability results, findings, remediations, and documented analysis limitations.
-
----
 
 ## Architecture Overview
 
@@ -60,16 +54,12 @@ GhostSpec AI bridges this gap by verifying:
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for detailed module boundaries and design patterns.
 
----
-
 ## Technology Stack
 
 - **Frontend**: React 19, TypeScript, Vite, Tailwind CSS v4, Recharts, React Flow (`@xyflow/react`), Lucide icons
 - **Backend**: Node.js + Express (`server.ts`), TypeScript, Multer, AdmZip, PDFKit, `pdf-parse`, `better-sqlite3`
 - **Code Analysis**: Python 3.11 `ast` subprocess (`analyzer/python_ast_analyzer.py`), TypeScript/JavaScript structural analyzer, optional Semgrep CLI adapter
 - **AI Integration**: `@google/genai` Interactions API (`gemini-4-hydrogen`) with deterministic fallback
-
----
 
 ## Installation & Setup
 
@@ -118,8 +108,6 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for detailed module boundaries and desi
 | `npm test` | Run the test suite |
 | `npm run benchmark` | Run the reproducible benchmark |
 
----
-
 ## Project Structure
 
 ```
@@ -137,8 +125,6 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for detailed module boundaries and desi
 └── server.ts          Express entry point
 ```
 
----
-
 ## API Documentation
 
 | Method | Endpoint | Auth | Purpose |
@@ -154,8 +140,6 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for detailed module boundaries and desi
 | `GET` | `/api/projects/:id/report?format=pdf\|json` | Owner/Demo | Download PDF or JSON security verification report |
 | `POST` | `/api/projects/:id/assistant` | Owner/Demo | Grounded security Q&A for the project |
 
----
-
 ## Testing & Reproducible Benchmark
 
 Run the full unit, security, traceability, and HTTP integration test suite:
@@ -167,8 +151,6 @@ Run the reproducible benchmark script against the sample specification and Pytho
 ```bash
 npm run benchmark
 ```
-
----
 
 ## Security Controls & Honest Limitations
 
