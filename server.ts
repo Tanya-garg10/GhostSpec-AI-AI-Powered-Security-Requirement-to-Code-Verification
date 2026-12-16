@@ -32,7 +32,11 @@ export async function createApp() {
   app.use(express.json({ limit: '2mb' }));
 
   const db = getDb();
-  await ensureDemoProjectSeeded(db);
+  // Seed in the background so the HTTP port opens immediately (hosts like Render
+  // fail the deploy if no port is bound). A seeding failure must not crash the server.
+  ensureDemoProjectSeeded(db)
+    .then(() => console.log('Demo projects seeded.'))
+    .catch((err) => console.error('Demo project seeding failed:', err));
 
   app.use('/api', createApiRouter(db));
 
